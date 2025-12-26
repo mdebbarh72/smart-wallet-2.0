@@ -85,7 +85,7 @@ class IncomeRepository
             $income= $selectingIncome->fetch();
         }catch(PDOException $e)
         {
-            throw new RuntimeException("failed to get income²", 0, $e);
+            throw new RuntimeException("failed to get income", 0, $e);
         }
         return $income ?: null;
     }

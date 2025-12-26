@@ -31,7 +31,6 @@ class UserRepository
         $insertingUser->execute([$user->getFname(),$user->getLname(), $user->getEmail(), $user->getPassword()]);
     }
 
-
 }
 
 ?>
