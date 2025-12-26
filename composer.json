@@ -1,0 +1,15 @@
+{
+    "name": "ycode/smartwallet",
+    "autoload": {
+        "psr-4": {
+            "Ycode\\SmartWallet\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "mdebbarh72",
+            "email": "mdebbarh04@gmail.com"
+        }
+    ],
+    "require": {}
+}
