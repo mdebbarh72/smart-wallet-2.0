@@ -4,23 +4,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use Ycode\SmartWallet\Core\Connection;
 use Ycode\SmartWallet\Model\Expense;
 use Ycode\SmartWallet\Model\Category;
-use Ycode\SmartWallet\services\ExpenseController;
+use Ycode\SmartWallet\Controllers\ExpenseController;
 use Ycode\SmartWallet\Repositories\CategoryRepository;
-
-$sessionLifetime = 60 * 60 * 24;
-
-ini_set('session.gc_maxlifetime', $sessionLifetime);
-
-session_set_cookie_params([
-    'lifetime' => $sessionLifetime,
-    'path'     => '/',
-    'domain'   => '',
-    'secure'   => false,   
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
-
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -240,10 +225,10 @@ $total_expenses = $total_data['total'] ?? 0;
                 </a>
             </div>
             <div class="space-x-4">
-                <a href="dashboard.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Dashboard</a>
-                <a href="incomes.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Incomes</a>
-                <a href="expenses.php" class="bg-blue-600 text-white font-medium px-4 py-2 rounded transition-colors">Expenses</a>
-                <a href="logout.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Logout</a>
+                <a href="dashboard" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Dashboard</a>
+                <a href="income" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Incomes</a>
+                <a href="expense" class="bg-blue-600 text-white font-medium px-4 py-2 rounded transition-colors">Expenses</a>
+                <a href="logout" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Logout</a>
             </div>
         </div>
     </nav>

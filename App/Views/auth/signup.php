@@ -1,48 +1,11 @@
 <?php
 
-require_once __DIR__ . '/../vendor/autoload.php';
-
-use Ycode\SmartWallet\services\AuthController;
-use Ycode\SmartWallet\Model\User;
-
-$sessionLifetime = 60 * 60 * 24;
-
-session_set_cookie_params([
-    'lifetime' => $sessionLifetime,
-    'path'     => '/',
-    'domain'   => '',
-    'secure'   => false,   
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
-
-ini_set('session.gc_maxlifetime', $sessionLifetime);
-
-session_start();
-
 
 if(isset($_SESSION['user_id']) )
 {
     if(time() - $_SESSION['login_time']) {session_unset(); session_destroy();}
 
     else { header("Location: /smartwallet2.0/public/dashboard"); exit();}
-}
-
-
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $userDTO= new user (
-        null,
-        $_POST['fname'],
-        $_POST['lname'],
-        $_POST['email'],
-        $_POST['password'],
-        $_POST['confirm_password']
-    );
-
-    $auth = new AuthController();
-    $auth->signup($userDTO);
 }
 
 
@@ -92,9 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h1 class="text-2xl font-bold text-gray-900">Smart<span class="text-blue-600">Wallet</span></h1>
             </div>
             <div class="space-x-4">
-                <a href="../index.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Landing</a>
-                <a href="login.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Login</a>
-                <a href="signup.php" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded transition-colors">Sign Up</a>
+                <a href="../index" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Landing</a>
+                <a href="login" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Login</a>
+                <a href="signup" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded transition-colors">Sign Up</a>
             </div>
         </div>
     </nav>
@@ -119,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
                 
-                <form class="space-y-6" id="signup-form" action="signup.php" method="POST">
+                <form class="space-y-6" id="signup-form" action="/smartwallet2.0/auth/signup" method="POST">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-gray-700 font-medium mb-2" for="first-name">First Name</label>

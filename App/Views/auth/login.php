@@ -1,26 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../vendor/autoload.php';
-
-use Ycode\SmartWallet\services\AuthController;
-use Ycode\SmartWallet\Model\User;
-
-$sessionLifetime = 60 * 60 * 24;
-
-session_set_cookie_params([
-    'lifetime' => $sessionLifetime,
-    'path'     => '/',
-    'domain'   => '',
-    'secure'   => false,   
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
-
-ini_set('session.gc_maxlifetime', $sessionLifetime);
-
-session_start();
-
-
 if(isset($_SESSION['user_id']) )
 {
     if(time() - $_SESSION['login_time']) {session_unset(); session_destroy();}
@@ -28,22 +7,6 @@ if(isset($_SESSION['user_id']) )
     else { header("Location: /smartwallet2.0/public/dashboard"); exit();}
 }
 
-
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $userDTO= new user (
-        null,
-        null,
-        null,
-        $_POST['email'],
-        $_POST['password'],
-        null
-    );
-
-    $auth = new AuthController();
-    $auth->login($userDTO);
-}
 
 ?>
 
@@ -86,9 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h1 class="text-2xl font-bold text-gray-900">Smart<span class="text-blue-600">Wallet</span></h1>
             </div>
             <div class="space-x-4">
-                <a href="../index.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">landing</a>
-                <a href="login.php" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded transition-colors">Login</a>
-                <a href="signup.php" class="bg-gray-900 hover:bg-black text-white font-medium px-4 py-2 rounded transition-colors">Sign Up</a>
+                <a href="/smartwallet2.0/" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">landing</a>
+                <a href="login" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded transition-colors">Login</a>
+                <a href="signup" class="bg-gray-900 hover:bg-black text-white font-medium px-4 py-2 rounded transition-colors">Sign Up</a>
             </div>
         </div>
     </nav>
@@ -144,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p class="text-gray-600">Enter your credentials to access your dashboard</p>
                 </div>
                 
-                <form class="space-y-6" action="login.php" method="POST">
+                <form class="space-y-6" action="/smartwallet2.0/auth/login" method="POST">
                     <div>
                         <label class="block text-gray-700 font-medium mb-2" for="email">Email Address</label>
                         <div class="relative">

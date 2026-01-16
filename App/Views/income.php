@@ -1,24 +1,12 @@
 <?php 
 
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
 use Ycode\SmartWallet\Core\Connection;
 use Ycode\SmartWallet\Model\Income;
-use Ycode\SmartWallet\services\IncomeController;
+use Ycode\SmartWallet\Controllers\IncomeController;
 
 $sessionLifetime = 60 * 60 * 24;
 
-ini_set('session.gc_maxlifetime', $sessionLifetime);
-
-session_set_cookie_params([
-    'lifetime' => $sessionLifetime,
-    'path'     => '/',
-    'domain'   => '',
-    'secure'   => false,   
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
-
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -34,57 +22,9 @@ if (time() - $_SESSION['login_time'] > $sessionLifetime) {
 
 $user_id = $_SESSION['user_id'];
 
-if($_SERVER['REQUEST_METHOD']==='POST')
-{
-    if(isset($_POST['action']))
-    {
-        if($_POST['action']==='add') 
-        {
-            $incomeDTO= new Income(
-                $user_id,
-                (float) $_POST['amount'],
-                null,
-                $_POST['description'],
-                 $_POST['income_date'],
-                null,
-                null
-            );
-
-            $incomeAction= new IncomeController();
-            $incomeAction->addIncome($incomeDTO);
-        }
-        elseif($_POST['action']==='edit')
-        {
-            $incomeDTO= new Income(
-                $user_id,
-                (float) $_POST['amount'],
-                (int)$_POST['id'],
-                $_POST['description'],
-                $_POST['created_at'],
-                null,
-                null
-            );
-
-            $incomeAction= new IncomeController();
-            $incomeAction->modifyIncome($incomeDTO);
-        }
-
-        elseif($_POST['action']==='delete')
-        {
-            $incomeAction= new IncomeController();
-            $incomeAction->deleteIncome($_POST['id'], $user_id);
-        }
-    }
-    else throw new Exception("missing action");
-}
-
 $db= Connection::getConnection();
 
-
-
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,19 +48,91 @@ $db= Connection::getConnection();
         .fade-in {
             animation: fadeIn 0.3s ease forwards;
         }
-        
-        .page-link {
-            cursor: pointer;
-        }
-        
-        .page-link.active {
-            background-color: #10b981;
-            color: white;
-        }
     </style>
+    <script>
+        
+        function openAddIncomeModal() {
+            const modal = document.getElementById('add-income-modal');
+            if(modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeAddIncomeModal() {
+            const modal = document.getElementById('add-income-modal');
+            if(modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function openEditIncomeModal() {
+            const modal = document.getElementById('edit-income-modal');
+            if(modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeEditIncomeModal() {
+            const modal = document.getElementById('edit-income-modal');
+            if(modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function openDeleteIncomeModal() {
+            const modal = document.getElementById('delete-income-modal');
+            if(modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeDeleteIncomeModal() {
+            const modal = document.getElementById('delete-income-modal');
+            if(modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function editIncome(button) {
+            const incomeDiv = button.closest('div[data-id]');
+            if(!incomeDiv) return;
+            
+            const id = incomeDiv.dataset.id;
+            const description = incomeDiv.dataset.description;
+            const amount = incomeDiv.dataset.amount;
+            const date = incomeDiv.dataset.date;
+            
+            document.getElementById('edit-income-id').value = id;
+            document.getElementById('edit-income-description').value = description;
+            document.getElementById('edit-income-amount').value = amount;
+            document.getElementById('edit-income-date').value = date;
+            
+            openEditIncomeModal(); 
+        }
+
+        function deleteIncome(button) {
+            const incomeDiv = button.closest('div[data-id]');
+            if(!incomeDiv) return;
+            
+            const id = incomeDiv.dataset.id;
+            const description = incomeDiv.dataset.description;
+            const amount = incomeDiv.dataset.amount;
+            
+            document.getElementById('delete-income-id').value = id;
+            document.getElementById('delete-income-details').textContent = 
+                `${description} - ${parseFloat(amount).toFixed(2)} DH`;
+            
+            openDeleteIncomeModal();
+        }
+    </script>
 </head>
 <body class="bg-gray-50">
-    <!-- Navigation -->
     <nav class="bg-white shadow-lg sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center">
@@ -130,18 +142,15 @@ $db= Connection::getConnection();
                 </a>
             </div>
             <div class="space-x-4">
-                <a href="dashboard.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Dashboard</a>
-                <a href="incomes.php" class="bg-blue-600 text-white font-medium px-4 py-2 rounded transition-colors">Incomes</a>
-                <a href="expenses.php" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Expenses</a>
-                <form action="incomes.php" method="POST">
-                <button type="submit" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Logout</a>
-                </form>
+                <a href="dashboard" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Dashboard</a>
+                <a href="income" class="bg-blue-600 text-white font-medium px-4 py-2 rounded transition-colors">Incomes</a>
+                <a href="expense" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Expenses</a>
+                <a href="logout" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded transition-colors">Logout</a>
             </div>
         </div>
     </nav>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-        <!-- Header -->
         <div class="flex justify-between items-center mb-8">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Income Management</h1>
@@ -156,7 +165,7 @@ $db= Connection::getConnection();
                     SELECT SUM(amount) as total 
                     FROM incomes i
                     JOIN users u ON i.user_id = u.user_id 
-                    WHERE u.user_id=? AND DATE_FORMAT(i.created_at, '%Y-%m') = ?
+                    WHERE u.user_id=? AND TO_CHAR(i.created_at, '%Y-%m') = ?
                 ");
                 $selectingMonthlyIncome->execute([$user_id, $this_month]);
                 $monthly_data = $selectingMonthlyIncome->fetch(PDO::FETCH_ASSOC);
@@ -175,7 +184,6 @@ $db= Connection::getConnection();
             </div>
         </div>
 
-        <!-- Stats -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <?php
             
@@ -187,18 +195,18 @@ $db= Connection::getConnection();
             ");
             $gettingTotalIncomes->execute([$user_id]);
             $total_data = $gettingTotalIncomes->fetch(PDO::FETCH_ASSOC);
-            $total_incomes = $total_data['total'];
+            $total_incomes = $total_data['total'] ?? 0;
             
             
             $gettingThisMonthCount = $db->prepare("
                 SELECT COUNT(*) as count 
                 FROM incomes i
                 LEFT JOIN users u ON i.user_id = u.user_id 
-                WHERE u.user_id = ? AND DATE_FORMAT(i.created_at, '%Y-%m') = ?
+                WHERE u.user_id = ? AND TO_CHAR(i.created_at, '%Y-%m') = ?
             ");
             $gettingThisMonthCount->execute([$user_id, $this_month]);
             $month_count_data = $gettingThisMonthCount->fetch(PDO::FETCH_ASSOC);
-            $this_month_count = $month_count_data['count'];
+            $this_month_count = $month_count_data['count'] ?? 0;
             
             
             $avg_income = $this_month_count > 0 ? $monthly_income / $this_month_count : 0;
@@ -244,7 +252,6 @@ $db= Connection::getConnection();
             </div>
         </div>
 
-        <!-- Incomes List -->
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
                 <h2 class="text-xl font-bold text-gray-800">All Incomes</h2>
@@ -256,7 +263,8 @@ $db= Connection::getConnection();
                 $incomeAction= new IncomeController();
                 $incomes= $incomeAction->allIncomes($user_id);
                 
-                if (count($incomes) > 0) {
+                
+                if ($incomes !== null && count($incomes) > 0) {
                     foreach ($incomes as $income) {
                         $date = new DateTime($income->getCreatedAt());
                         $formattedDate = $date->format('M d, Y');
@@ -330,7 +338,6 @@ $db= Connection::getConnection();
         </div>
     </div>
 
-    <!-- Add Income Modal -->
     <div id="add-income-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
@@ -340,7 +347,7 @@ $db= Connection::getConnection();
                 </button>
             </div>
             
-            <form action="incomes.php" method="POST" class="space-y-4">
+            <form action="income/add" method="POST" class="space-y-4">
                 <input type="hidden" name="action" value="add">
                 
                 <div>
@@ -378,7 +385,6 @@ $db= Connection::getConnection();
         </div>
     </div>
 
-    <!-- Edit Income Modal -->
     <div id="edit-income-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
@@ -388,7 +394,7 @@ $db= Connection::getConnection();
                 </button>
             </div>
             
-            <form action="incomes.php" method="POST" class="space-y-4">
+            <form action="income/modify" method="POST" class="space-y-4">
                 <input type="hidden" name="action" value="edit">
                 <input type="hidden" name="id" id="edit-income-id">
                 
@@ -406,10 +412,9 @@ $db= Connection::getConnection();
                            placeholder="0.00">
                 </div>
                 
-                
                 <div>
                     <label class="block text-gray-700 font-medium mb-2">Date</label>
-                    <input type="date" name="created_at" id="edit-income-date" 
+                    <input type="date" name="income_date" id="edit-income-date" 
                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
                 </div>
                 
@@ -427,7 +432,6 @@ $db= Connection::getConnection();
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal -->
     <div id="delete-income-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
             <div class="text-center mb-6">
@@ -440,7 +444,7 @@ $db= Connection::getConnection();
             </div>
             
             <div class="space-y-4">
-                <form id="delete-income-form" action="incomes.php" method="POST">
+                <form id="delete-income-form" action="income/delete" method="POST">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" id="delete-income-id">
                     
@@ -458,86 +462,28 @@ $db= Connection::getConnection();
             </div>
         </div>
     </div>
-
+    
     <script>
-        // Modal functions
-        function openAddIncomeModal() {
-            document.getElementById('add-income-modal').classList.remove('hidden');
-        }
-        
-        function closeAddIncomeModal() {
-            document.getElementById('add-income-modal').classList.add('hidden');
-        }
-        
-        function openEditIncomeModal() {
-            document.getElementById('edit-income-modal').classList.remove('hidden');
-        }
-        
-        function closeEditIncomeModal() {
-            document.getElementById('edit-income-modal').classList.add('hidden');
-        }
-        
-        function openDeleteIncomeModal() {
-            document.getElementById('delete-income-modal').classList.remove('hidden');
-        }
-        
-        function closeDeleteIncomeModal() {
-            document.getElementById('delete-income-modal').classList.add('hidden');
-        }
-        
-        // Edit income 
-        function editIncome(button) {
-            const incomeDiv = button.closest('div[data-id]');
+        document.addEventListener('DOMContentLoaded', function() {
             
-            const id = incomeDiv.dataset.id;
-            const description = incomeDiv.dataset.description;
-            const amount = incomeDiv.dataset.amount;
-            const userId = incomeDiv.dataset.userId;
-            const date = incomeDiv.dataset.date;
+            const modals = document.querySelectorAll('[id$="-modal"]');
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(event) {
+                    if (event.target === this) {
+                        if (this.id === 'add-income-modal') closeAddIncomeModal();
+                        else if (this.id === 'edit-income-modal') closeEditIncomeModal();
+                        else if (this.id === 'delete-income-modal') closeDeleteIncomeModal();
+                    }
+                });
+            });
             
-            // Fill the edit form
-            document.getElementById('edit-income-id').value = id;
-            document.getElementById('edit-income-description').value = description;
-            document.getElementById('edit-income-amount').value = amount;
-            document.getElementById('edit-income-card').value = cardId;
-            document.getElementById('edit-income-date').value = date;
             
-            openEditIncomeModal();
-        }
-        
-
-    function editIncome(button) {
-        const incomeDiv = button.closest('div[data-id]');
-        
-        const id = incomeDiv.dataset.id;
-        const description = incomeDiv.dataset.description;
-        const amount = incomeDiv.dataset.amount;
-        const date = incomeDiv.dataset.date;
-        
-        document.getElementById('edit-income-id').value = id;
-        document.getElementById('edit-income-description').value = description;
-        document.getElementById('edit-income-amount').value = amount;
-        
-        document.getElementById('edit-income-date').value = date;
-        
-        openEditIncomeModal(); 
-    }
-
-    // Add this to your script section
-    function deleteIncome(button) {
-        const incomeDiv = button.closest('div[data-id]');
-        
-        const id = incomeDiv.dataset.id;
-        const description = incomeDiv.dataset.description;
-        const amount = incomeDiv.dataset.amount;
-        
-        document.getElementById('delete-income-id').value = id;
-        
-        document.getElementById('delete-income-details').textContent = 
-            `${description} - ${parseFloat(amount).toFixed(2)} DH`;
-        
-        openDeleteIncomeModal();
-    }
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeAddIncomeModal(); closeEditIncomeModal(); closeDeleteIncomeModal();
+                }
+            });
+        });
     </script>
 </body>
 </html>

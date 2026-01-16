@@ -14,8 +14,7 @@ class Income
     private ?string $created_at = null;
     private ?string $updated_at = null;
     
-    
-    
+   
     public function __construct(int $userId, float $amount, ?int $id, ?string $description, ?string $createdAt, ?User $user, ?string $updated_at)
     {
         $this->user_id = $userId;

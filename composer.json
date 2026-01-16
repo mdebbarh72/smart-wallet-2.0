@@ -2,7 +2,7 @@
     "name": "ycode/smartwallet",
     "autoload": {
         "psr-4": {
-            "Ycode\\SmartWallet\\": "src/"
+            "Ycode\\SmartWallet\\": "App/"
         }
     },
     "authors": [

@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Ycode\\SmartWallet\\' => array($baseDir . '/src'),
+    'Ycode\\SmartWallet\\' => array($baseDir . '/App'),
 );

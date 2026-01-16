@@ -16,7 +16,7 @@ class UserRepository
     }
 
     public function findByEmail(string $email): ?User {
-        $selectUser = $this->db->prepare("SELECT user_id, fname, lname, password FROM users WHERE email = ?");
+        $selectUser = $this->db->prepare("SELECT user_id, first_name, last_name, password FROM users WHERE email = ?");
         $selectUser->execute([$email]);
         $selectUser->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE , User::class, [null, null, null, null, null]);
         $user= $selectUser->fetch( );
@@ -26,7 +26,7 @@ class UserRepository
 
     public function create(User $user):void
     {
-        $insertingUser = $this->db->prepare("INSERT INTO users (fname, lname, email, password)
+        $insertingUser = $this->db->prepare("INSERT INTO users (first_name, last_name, email, password)
                                             VALUES (?,?,?,?)");
         $insertingUser->execute([$user->getFname(),$user->getLname(), $user->getEmail(), $user->getPassword()]);
     }

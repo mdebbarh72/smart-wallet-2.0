@@ -7,7 +7,6 @@ use Ycode\SmartWallet\Model\Expense;
 use PDO;
 use PDOException;
 use RuntimeException;
-use Ycode\SmartWallet\Model\Income;
 
 class ExpenseRepository 
 {

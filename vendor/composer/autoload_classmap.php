@@ -7,4 +7,22 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'Ycode\\SmartWallet\\Controllers\\AuthController' => $baseDir . '/App/Controllers/AuthController.php',
+    'Ycode\\SmartWallet\\Controllers\\ExpenseController' => $baseDir . '/App/Controllers/ExpenseController.php',
+    'Ycode\\SmartWallet\\Controllers\\HomeController' => $baseDir . '/App/Controllers/HomeController.php',
+    'Ycode\\SmartWallet\\Controllers\\IncomeController' => $baseDir . '/App/Controllers/IncomeController.php',
+    'Ycode\\SmartWallet\\Core\\Connection' => $baseDir . '/App/Core/Connection.php',
+    'Ycode\\SmartWallet\\Core\\Router' => $baseDir . '/App/Core/Router.php',
+    'Ycode\\SmartWallet\\Model\\Category' => $baseDir . '/App/Model/Category.php',
+    'Ycode\\SmartWallet\\Model\\Expense' => $baseDir . '/App/Model/Expense.php',
+    'Ycode\\SmartWallet\\Model\\Income' => $baseDir . '/App/Model/Income.php',
+    'Ycode\\SmartWallet\\Model\\User' => $baseDir . '/App/Model/User.php',
+    'Ycode\\SmartWallet\\Repositories\\CategoryRepository' => $baseDir . '/App/Repositories/CategoryRepository.php',
+    'Ycode\\SmartWallet\\Repositories\\ExpenseRepository' => $baseDir . '/App/Repositories/ExpenseRepository.php',
+    'Ycode\\SmartWallet\\Repositories\\IncomeRepository' => $baseDir . '/App/Repositories/IncomeRepository.php',
+    'Ycode\\SmartWallet\\Repositories\\UserRepository' => $baseDir . '/App/Repositories/UserRepository.php',
+    'Ycode\\SmartWallet\\Validators\\ExpenseValidator' => $baseDir . '/App/Validators/ExpenseValidator.php',
+    'Ycode\\SmartWallet\\Validators\\IncomeValidator' => $baseDir . '/App/Validators/IncomeValidator.php',
+    'Ycode\\SmartWallet\\Validators\\LoginValidator' => $baseDir . '/App/Validators/LoginValidator.php',
+    'Ycode\\SmartWallet\\Validators\\SignupValidator' => $baseDir . '/App/Validators/SignupValidator.php',
 );

@@ -16,12 +16,30 @@ class ComposerStaticInit66bcce36410be6783a9d2d44e2df1b32
     public static $prefixDirsPsr4 = array (
         'Ycode\\SmartWallet\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src',
+            0 => __DIR__ . '/../..' . '/App',
         ),
     );
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Ycode\\SmartWallet\\Controllers\\AuthController' => __DIR__ . '/../..' . '/App/Controllers/AuthController.php',
+        'Ycode\\SmartWallet\\Controllers\\ExpenseController' => __DIR__ . '/../..' . '/App/Controllers/ExpenseController.php',
+        'Ycode\\SmartWallet\\Controllers\\HomeController' => __DIR__ . '/../..' . '/App/Controllers/HomeController.php',
+        'Ycode\\SmartWallet\\Controllers\\IncomeController' => __DIR__ . '/../..' . '/App/Controllers/IncomeController.php',
+        'Ycode\\SmartWallet\\Core\\Connection' => __DIR__ . '/../..' . '/App/Core/Connection.php',
+        'Ycode\\SmartWallet\\Core\\Router' => __DIR__ . '/../..' . '/App/Core/Router.php',
+        'Ycode\\SmartWallet\\Model\\Category' => __DIR__ . '/../..' . '/App/Model/Category.php',
+        'Ycode\\SmartWallet\\Model\\Expense' => __DIR__ . '/../..' . '/App/Model/Expense.php',
+        'Ycode\\SmartWallet\\Model\\Income' => __DIR__ . '/../..' . '/App/Model/Income.php',
+        'Ycode\\SmartWallet\\Model\\User' => __DIR__ . '/../..' . '/App/Model/User.php',
+        'Ycode\\SmartWallet\\Repositories\\CategoryRepository' => __DIR__ . '/../..' . '/App/Repositories/CategoryRepository.php',
+        'Ycode\\SmartWallet\\Repositories\\ExpenseRepository' => __DIR__ . '/../..' . '/App/Repositories/ExpenseRepository.php',
+        'Ycode\\SmartWallet\\Repositories\\IncomeRepository' => __DIR__ . '/../..' . '/App/Repositories/IncomeRepository.php',
+        'Ycode\\SmartWallet\\Repositories\\UserRepository' => __DIR__ . '/../..' . '/App/Repositories/UserRepository.php',
+        'Ycode\\SmartWallet\\Validators\\ExpenseValidator' => __DIR__ . '/../..' . '/App/Validators/ExpenseValidator.php',
+        'Ycode\\SmartWallet\\Validators\\IncomeValidator' => __DIR__ . '/../..' . '/App/Validators/IncomeValidator.php',
+        'Ycode\\SmartWallet\\Validators\\LoginValidator' => __DIR__ . '/../..' . '/App/Validators/LoginValidator.php',
+        'Ycode\\SmartWallet\\Validators\\SignupValidator' => __DIR__ . '/../..' . '/App/Validators/SignupValidator.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

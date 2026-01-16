@@ -1,28 +1,5 @@
 <?php
-require_once __DIR__ . '/vendor/autoload.php';
-
-$sessionLifetime = 60 * 60 * 24;
-
-ini_set('session.gc_maxlifetime', $sessionLifetime);
-session_set_cookie_params([
-    'lifetime' => $sessionLifetime,
-    'path'     => '/',
-    'domain'   => '',
-    'secure'   => false,   
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
-
-session_start();
-
-
-if(isset($_SESSION['user_id']) )
-{
-    if(time() - $_SESSION['login_time']) {session_unset(); session_destroy();}
-
-    else { header("Location: /smartwallet2.0/public/dashboard"); exit();}
-}
-
+require_once __DIR__ . '/../../vendor/autoload.php';
 
 ?>
 
@@ -81,8 +58,8 @@ if(isset($_SESSION['user_id']) )
                     <a href="#features" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Features</a>
                     <a href="#testimonials" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Testimonials</a>
                     <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About</a>
-                    <a href="public/login.php" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium transition-colors">Login</a>
-                    <a href="public/signup.php" class="bg-gray-900 hover:bg-black text-white px-5 py-2 rounded-lg font-medium transition-colors">Sign Up</a>
+                    <a href="auth/login" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium transition-colors">Login</a>
+                    <a href="auth/signup" class="bg-gray-900 hover:bg-black text-white px-5 py-2 rounded-lg font-medium transition-colors">Sign Up</a>
                 </div>
                 
                 <!-- Mobile menu button -->
@@ -126,7 +103,7 @@ if(isset($_SESSION['user_id']) )
                         <div class="absolute -top-6 -left-6 w-64 h-64 bg-yellow-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
                         <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse animation-delay-2000"></div>
                         <div class="relative bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border border-white/20">
-                            <img src="stocks.png" alt="Finance Dashboard" class="rounded-xl shadow-lg">
+                            <img src="\smartwallet2.0\stocks.png" alt="Finance Dashboard" class="rounded-xl shadow-lg">
                         </div>
                     </div>
                 </div>

@@ -1,22 +1,45 @@
 <?php
 
-namespace Ycode\SmartWallet\services;
+namespace Ycode\SmartWallet\Controllers;
 
 use Ycode\SmartWallet\Model\Expense;
 use Ycode\SmartWallet\Repositories\ExpenseRepository;
-use Ycode\SmartWallet\validators\ExpenseValidator;
+use Ycode\SmartWallet\Validators\ExpenseValidator;
 use Exception;
-use PDOException;
 
 class ExpenseController
 {
     private ExpenseRepository $expenses;
     private ExpenseValidator $expenseValidator;
+    private ?int $userId = null; 
+    private ?Expense $expenseDTO = null;
 
     public function __construct()
     {
         $this->expenses = new ExpenseRepository;
         $this->expenseValidator = new ExpenseValidator;
+
+        $this->userId = $_SESSION['user_id'] ?? null;
+
+        if($_SERVER['REQUEST_METHOD']==='POST')
+        {
+            $this->expenseDTO= new Expense(
+                $this->userId,
+                isset($_POST['amount'])? (float) $_POST['amount']: 0,
+                isset($_POST['category_id'])? (int) $_POST['category_id'] : null,
+                null,
+                isset($_POST['description']) ? $_POST['description'] : null,
+                $id = isset($_POST['id']) ? (int)$_POST['id'] : null,
+                null,
+                isset($_POST['income_date']) ? $_POST['income_date'] : null,
+                null
+            ); 
+        }
+    }
+
+    public function getIndex()
+    {
+        require_once '../App/Views/expense.php';
     }
 
     public function addExpense(Expense $expense)

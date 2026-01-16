@@ -2,10 +2,10 @@
 
 return [
     'host'     => 'localhost',
-    'dbname'   => 'sm_oop',
-    'username' => 'root',
-    'password' => '',
-    'charset'  => 'utf8mb4'
+    'port'     => '5432',
+    'dbname'   => 'smart_wallet',
+    'username' => 'postgres',
+    'password' => ''
 ];
 
 ?>

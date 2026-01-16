@@ -1,6 +1,6 @@
 <?php
 
-namespace Ycode\SmartWallet\validators;
+namespace Ycode\SmartWallet\Validators;
 
 use DateTimeImmutable;
 use Exception;
